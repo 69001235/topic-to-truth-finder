@@ -26,6 +26,7 @@ export type Database = {
           text: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -60,6 +61,7 @@ export type Database = {
           email: string
           is_admin: boolean
         }
+        ComputedFields: never
         Insert: {
           can_create?: boolean
           can_delete?: boolean
