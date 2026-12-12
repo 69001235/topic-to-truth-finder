@@ -22,6 +22,13 @@
       "when": 1793784180390,
       "tag": "0002_utilizadores_autorizados",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797074230495,
+      "tag": "0003_mandatory_new_user_password_change",
+      "breakpoints": true
     }
   ]
 }

@@ -9,6 +9,7 @@ export type Permissoes = {
   create: boolean;
   edit: boolean;
   delete: boolean;
+  passwordChangeRequired?: boolean;
 };
 
 const none: Permissoes = { signedIn: false, email: "", admin: false, search: false, create: false, edit: false, delete: false };
@@ -17,9 +18,12 @@ const none: Permissoes = { signedIn: false, email: "", admin: false, search: fal
 export const permissoesQuery = queryOptions({
   queryKey: ["permissoes"],
   queryFn: async (): Promise<Permissoes> => {
-    const { data: s } = await supabase.auth.getSession();
-    const email = s.session?.user.email?.toLowerCase() ?? "";
-    if (!s.session) return none;
+    const { data: identity } = await supabase.auth.getUser();
+    const email = identity.user?.email?.toLowerCase() ?? "";
+    if (!identity.user) return none;
+    const { data: required, error: passwordError } = await supabase.rpc("precisa_alterar_password");
+    if (passwordError) throw new Error("Não foi possível verificar o estado do acesso.");
+    if (required) return { ...none, signedIn: true, email, passwordChangeRequired: true };
     const { data } = await supabase.from("utilizadores").select("*").eq("email", email).maybeSingle();
     if (!data) return { ...none, signedIn: true, email };
     const a = data.is_admin;

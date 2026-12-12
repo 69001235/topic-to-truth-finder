@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      primeiros_acessos: {
+        Row: {
+          initial_password_set: boolean
+          password_changed_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          initial_password_set?: boolean
+          password_changed_at?: string | null
+          user_id: string
+        }
+        Update: {
+          initial_password_set?: boolean
+          password_changed_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       respostas: {
         Row: {
           category: string
@@ -87,6 +106,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      conta_convite: {
+        Args: { _email: string }
+        Returns: {
+          initial_password_set: boolean
+          pending: boolean
+          user_id: string
+        }[]
+      }
+      precisa_alterar_password: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       tem_permissao: { Args: { _perm: string }; Returns: boolean }
     }
     Enums: {

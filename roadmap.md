@@ -14,3 +14,7 @@
 - [x] Após guardar uma edição ou apagar, voltar ao ecrã da pesquisa com o mesmo termo
 - [x] Após carregar em "Adicionar" (resposta nova), voltar também à pesquisa
 - [x] Após autenticação ir para a pesquisa (/)
+
+- [ ] Definir palavra-passe inicial comum apenas para novos utilizadores, sem alterar contas existentes.
+- [ ] Obrigar a alterar a palavra-passe antes de pesquisar ou gerir respostas, incluindo acessos diretos.
+- [ ] Verificar o primeiro acesso e preservar o acesso dos administradores atuais.

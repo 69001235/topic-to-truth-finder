@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AlterarPasswordRouteImport } from './routes/alterar-password'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedConstruirRouteImport } from './routes/_authenticated/construir'
 import { Route as AuthenticatedGerirRouteImport } from './routes/_authenticated/gerir'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlterarPasswordRoute = AlterarPasswordRouteImport.update({
+  id: '/alterar-password',
+  path: '/alterar-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -55,6 +61,7 @@ const AuthConviteRoute = AuthConviteRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alterar-password': typeof AlterarPasswordRoute
   '/auth': typeof AuthRoute
   '/construir': typeof AuthenticatedConstruirRoute
   '/gerir': typeof AuthenticatedGerirRoute
@@ -63,6 +70,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alterar-password': typeof AlterarPasswordRoute
   '/auth': typeof AuthRoute
   '/construir': typeof AuthenticatedConstruirRoute
   '/gerir': typeof AuthenticatedGerirRoute
@@ -73,6 +81,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/alterar-password': typeof AlterarPasswordRoute
   '/auth': typeof AuthRoute
   '/_authenticated/construir': typeof AuthenticatedConstruirRoute
   '/_authenticated/gerir': typeof AuthenticatedGerirRoute
@@ -82,14 +91,27 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/auth' | '/construir' | '/gerir' | '/utilizadores' | '/auth/convite'
+    | '/'
+    | '/alterar-password'
+    | '/auth'
+    | '/construir'
+    | '/gerir'
+    | '/utilizadores'
+    | '/auth/convite'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/auth' | '/construir' | '/gerir' | '/utilizadores' | '/auth/convite'
+    | '/'
+    | '/alterar-password'
+    | '/auth'
+    | '/construir'
+    | '/gerir'
+    | '/utilizadores'
+    | '/auth/convite'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/alterar-password'
     | '/auth'
     | '/_authenticated/construir'
     | '/_authenticated/gerir'
@@ -100,6 +122,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AlterarPasswordRoute: typeof AlterarPasswordRoute
   AuthRoute: typeof AuthRoute
   AuthConviteRoute: typeof AuthConviteRoute
 }
@@ -118,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alterar-password': {
+      id: '/alterar-password'
+      path: '/alterar-password'
+      fullPath: '/alterar-password'
+      preLoaderRoute: typeof AlterarPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -176,6 +206,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AlterarPasswordRoute: AlterarPasswordRoute,
   AuthRoute: AuthRoute,
   AuthConviteRoute: AuthConviteRoute,
 }

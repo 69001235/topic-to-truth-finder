@@ -6,6 +6,7 @@ import { Field } from "@/components/field";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { InitialPasswordForm } from "@/components/initial-password-form";
 
 export const Route = createFileRoute("/auth_/convite")({
   head: () => ({
@@ -32,6 +33,7 @@ function AceitarConvite() {
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
   const [message, setMessage] = useState("");
+  const [changeRequired, setChangeRequired] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -51,6 +53,9 @@ function AceitarConvite() {
         const { data, error } = await supabase.auth.getUser();
         window.history.replaceState(null, "", window.location.pathname);
         if (error || !data.user) throw new Error("invalid invitation");
+        const { data: required, error: stateError } = await supabase.rpc("precisa_alterar_password");
+        if (stateError) throw stateError;
+        if (active) setChangeRequired(required);
         if (active) setReady(true);
       } catch {
         window.history.replaceState(null, "", window.location.pathname);
@@ -100,7 +105,8 @@ function AceitarConvite() {
               {message}
             </Alert>
           )}
-          {ready && (
+          {ready && changeRequired && <InitialPasswordForm />}
+          {ready && !changeRequired && (
             <form onSubmit={save} className="mt-6 space-y-6">
               <Field label="Nova palavra-passe" hint="Use pelo menos 8 caracteres.">
                 {(control) => (
