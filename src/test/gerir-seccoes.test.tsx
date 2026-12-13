@@ -19,7 +19,9 @@ vi.mock("@tanstack/react-router", () => ({
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
+    rpc: async () => ({ data: false, error: null }),
     auth: {
+      getUser: async () => ({ data: { user: { id: "test-ana", email: "ana@example.test" } }, error: null }),
       getSession: async () => ({ data: { session: { user: { email: "ana@example.test" } } } }),
       signOut: async () => ({}),
     },
